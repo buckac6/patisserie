@@ -1,6 +1,6 @@
 /* ПАТИССЕРИ — сервис-воркер: после первого открытия весь тренажёр доступен офлайн.
    При обновлении сайта поднимите версию CACHE (например, v2-2027-01-10). */
-const CACHE = 'patisserie-v4-2026-12-22';
+const CACHE = 'patisserie-v5-2026-12-22';
 
 const APP_SHELL = [
   './',
@@ -23,7 +23,8 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      // cache: 'reload' — чтобы новая версия не собралась из старого HTTP-кэша браузера
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
