@@ -10,10 +10,8 @@ const read = (rel) => readFile(path.join(ROOT, rel), 'utf8');
 const toBase64 = async (rel) => (await readFile(path.join(ROOT, rel))).toString('base64');
 
 const FONTS = [
-  'assets/fonts/playfair-cyr.woff2',
-  'assets/fonts/playfair-lat.woff2',
-  'assets/fonts/playfair-cyr-italic.woff2',
-  'assets/fonts/playfair-lat-italic.woff2',
+  'assets/fonts/unbounded-cyr.woff2',
+  'assets/fonts/unbounded-lat.woff2',
   'assets/fonts/onest-cyr.woff2',
   'assets/fonts/onest-lat.woff2'
 ];

@@ -1,6 +1,6 @@
 /* ПАТИССЕРИ — сервис-воркер: после первого открытия весь тренажёр доступен офлайн.
    При обновлении сайта поднимите версию CACHE (например, v2-2027-01-10). */
-const CACHE = 'patisserie-v2-2026-12-22';
+const CACHE = 'patisserie-v3-2026-12-22';
 
 const APP_SHELL = [
   './',
@@ -10,10 +10,8 @@ const APP_SHELL = [
   './app.js',
   './manifest.webmanifest',
   './assets/favicon.svg',
-  './assets/fonts/playfair-cyr.woff2',
-  './assets/fonts/playfair-lat.woff2',
-  './assets/fonts/playfair-cyr-italic.woff2',
-  './assets/fonts/playfair-lat-italic.woff2',
+  './assets/fonts/unbounded-cyr.woff2',
+  './assets/fonts/unbounded-lat.woff2',
   './assets/fonts/onest-cyr.woff2',
   './assets/fonts/onest-lat.woff2',
   './assets/icons/icon-192.png',

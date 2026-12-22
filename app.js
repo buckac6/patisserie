@@ -17,28 +17,28 @@
 
   const MODE_LABEL = {
     full: 'Полный тест',
-    set1: 'Часть 1 · вопросы 1–18',
-    set2: 'Часть 2 · вопросы 19–36',
-    set3: 'Часть 3 · вопросы 37–54',
+    set1: 'Часть первая',
+    set2: 'Часть вторая',
+    set3: 'Часть третья',
     mistakes: 'Работа над ошибками'
   };
 
   const CARD_MODES = [
     {
-      mode: 'full', label: 'полный тест', num: 54, title: 'Полный тест',
-      desc: 'Все 54 вопроса ФОС подряд — теория и алгоритмы', cta: 'Начать тест'
+      mode: 'full', label: 'полный тест', title: 'Полный тест',
+      desc: 'Все вопросы ФОС подряд: теория, алгоритмы и разбор', cta: 'Начать тест'
     },
     {
-      mode: 'set1', label: 'часть 01', num: 18, title: 'Часть 1',
-      desc: 'Вопросы 1–18 · желе, кисели, суфле и кремы', cta: 'Начать часть'
+      mode: 'set1', label: 'часть первая', title: 'Желе, кисели и суфле',
+      desc: 'Кремы, самбуки, выпечка и первые десерты', cta: 'Начать часть'
     },
     {
-      mode: 'set2', label: 'часть 02', num: 18, title: 'Часть 2',
-      desc: 'Вопросы 19–36 · тирамису, фондан, напитки и муссы', cta: 'Начать часть'
+      mode: 'set2', label: 'часть вторая', title: 'Тирамису, фондан и напитки',
+      desc: 'Крюшон, квас, кофе по-восточному и муссы', cta: 'Начать часть'
     },
     {
-      mode: 'set3', label: 'часть 03', num: 18, title: 'Часть 3',
-      desc: 'Вопросы 37–54 · фондю, сорберт, кофе и глинтвейн', cta: 'Начать часть'
+      mode: 'set3', label: 'часть третья', title: 'Фондю, сорберт и кофе',
+      desc: 'Пудинг, тирамису, коктейли и глинтвейн', cta: 'Начать часть'
     }
   ];
 
@@ -308,34 +308,30 @@
 
   /* ───────────── Главный экран ───────────── */
 
-  function bestText(mode, total) {
+  function bestText(mode) {
     const b = best[mode];
-    if (!b || typeof b.correct !== 'number' || !b.total) return 'рекорд —';
-    return `рекорд ${b.correct}/${total} · ${b.percent}%`;
+    if (!b || typeof b.percent !== 'number') return '';
+    return `рекорд ${b.percent}%`;
   }
 
   function renderHome() {
     const grid = $('#setsGrid');
     if (grid) {
-      grid.innerHTML = CARD_MODES.map((c) => {
-        const total = questionsForMode(c.mode).length;
-        return `
-          <button class="set-card set-card--${c.mode}" data-mode="${c.mode}" type="button">
-            <span class="set-card__glow" aria-hidden="true"></span>
-            <span class="set-card__top">
-              <span class="set-card__label">${c.label}</span>
-              <span class="set-card__best">${bestText(c.mode, total)}</span>
-            </span>
-            <span class="set-card__num">${c.num}</span>
-            <span class="set-card__title">${c.title}</span>
-            <span class="set-card__desc">${c.desc}</span>
-            <span class="set-card__foot">
-              <span class="set-card__cta">${c.cta}</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </span>
-          </button>
-        `;
-      }).join('');
+      grid.innerHTML = CARD_MODES.map((c) => `
+        <button class="set-card set-card--${c.mode}" data-mode="${c.mode}" type="button">
+          <span class="set-card__glow" aria-hidden="true"></span>
+          <span class="set-card__top">
+            <span class="set-card__label">${c.label}</span>
+            <span class="set-card__best">${bestText(c.mode)}</span>
+          </span>
+          <span class="set-card__title">${c.title}</span>
+          <span class="set-card__desc">${c.desc}</span>
+          <span class="set-card__foot">
+            <span class="set-card__cta">${c.cta}</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </span>
+        </button>
+      `).join('');
     }
 
     const wrap = $('#mistakesWrap');
@@ -346,9 +342,9 @@
           <span class="mistake-row__icon" aria-hidden="true"><svg class="icon"><use href="#i-target"></use></svg></span>
           <span class="mistake-row__body">
             <span class="mistake-row__title">Работа над ошибками</span>
-            <span class="mistake-row__desc">${n ? 'Только вопросы, где ты ошибался в прошлых попытках' : 'Сначала пройди тест — ошибки появятся здесь'}</span>
+            <span class="mistake-row__desc">${n ? 'Вопросы, где ты ошибался в прошлых попытках' : 'Сначала пройди тест — ошибки появятся здесь'}</span>
           </span>
-          <span class="mistake-row__meta">${n ? `${n} ${plural(n, ['вопрос', 'вопроса', 'вопросов'])}` : 'пока нет'}</span>
+          <span class="mistake-row__meta">${n ? 'есть ошибки' : 'пока нет'}</span>
           <span class="mistake-row__cta">
             <span>${n ? 'Разобрать' : 'Пока нечего разбирать'}</span>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
@@ -363,7 +359,7 @@
       resumeCard.hidden = !session;
       if (session) {
         const text = $('#resumeText');
-        if (text) text.textContent = `${MODE_LABEL[session.mode] || 'Тренажёр'} · вопрос ${session.index + 1} из ${session.items.length}`;
+        if (text) text.textContent = `${MODE_LABEL[session.mode] || 'Тренажёр'} · вопрос ${session.index + 1}`;
       }
     }
     syncPrefsUI();
@@ -416,11 +412,10 @@
     void qcard.offsetWidth;
     qcard.classList.add('anim');
 
-    $('#qGhost').textContent = pad2(state.index + 1);
     const badge = $('#qType');
     badge.textContent = TYPE_BADGE[q.type] || 'Вопрос';
     badge.dataset.type = q.type;
-    $('#qBlock').textContent = `МДК 04.02 · вопрос ${q.num}`;
+    $('#qBlock').textContent = `вопрос ${q.num}`;
     $('#qPrompt').textContent = q.prompt;
 
     const hintEl = $('#qHint');

@@ -71,7 +71,7 @@
       <span class="brand__text">ПАТИССЕРИ<small>тренажёр · МДК 04.02</small></span>
     </button>
     <div class="topbar__right">
-      <span class="topbar__tag">дифзачёт · 54 вопроса</span>
+      <span class="topbar__tag">дифзачёт</span>
       <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Выключить звук">
         <svg class="icon sound-btn__on"><use href="#i-sound-on"></use></svg>
         <svg class="icon sound-btn__off"><use href="#i-sound-off"></use></svg>
@@ -92,7 +92,7 @@
             <span class="hero__line hero__line--top">Сладкие блюда</span>
             <span class="hero__line hero__line--em">и напитки</span>
           </h1>
-          <p class="hero__lead">54 вопроса из официального ФОС по МДК 04.02: теория, алгоритмы и разбор ошибок. Проверяй себя, закрывай пробелы и иди на дифзачёт подготовленным.</p>
+          <p class="hero__lead">Вопросы из официального ФОС по МДК 04.02: теория, алгоритмы и разбор ошибок. Проверяй себя, закрывай пробелы и иди на дифзачёт подготовленным.</p>
 
           <div class="resume-card" id="resumeCard" hidden>
             <span class="resume-card__dot" aria-hidden="true"></span>
@@ -117,12 +117,6 @@
             </button>
           </div>
 
-          <div class="hero__facts" aria-label="Коротко о тренажёре">
-            <span><b>54</b> вопроса</span>
-            <span><b>3</b> части</span>
-            <span><b>11</b> открытых</span>
-            <span><b>43</b> теста</span>
-          </div>
         </div>
 
         <div class="hero__visual" aria-hidden="true">
@@ -133,24 +127,21 @@
             <div class="board">
               <div class="board__head">
                 <span class="board__code">МДК 04.02</span>
-                <span class="board__tag">54 вопроса</span>
+                <span class="board__tag">ФОС · ПМ.04</span>
               </div>
               <div class="board__hero">
-                <span class="board__big">54</span>
-                <div class="board__side">
-                  <strong>вопроса<br>из ФОС</strong>
-                  <span>43 с вариантами<br>11 открытых</span>
-                </div>
+                <span class="board__title">Сладкие блюда<br>и напитки</span>
+                <span class="board__sub">тренажёр к дифзачёту</span>
               </div>
               <ul class="board__topics">
-                <li><span>01</span>Холодные сладкие блюда</li>
-                <li><span>02</span>Горячие сладкие блюда</li>
-                <li><span>03</span>Десерты и выпечка</li>
-                <li><span>04</span>Напитки и кофе</li>
+                <li>Холодные сладкие блюда</li>
+                <li>Горячие сладкие блюда</li>
+                <li>Десерты и выпечка</li>
+                <li>Напитки и кофе</li>
               </ul>
               <div class="board__foot">
-                <span>ФОС · ПМ.04</span>
-                <span>3 части по 18</span>
+                <span>РКИГ · Судак</span>
+                <span>дифзачёт</span>
               </div>
             </div>
             <div class="float-chip float-chip--a"><span class="float-chip__dot"></span>ФОС · РКИГ</div>
@@ -162,7 +153,7 @@
       <section class="sets" id="setsSection" aria-label="Режимы тренировки">
         <div class="section-head">
           <h2>Выбери режим</h2>
-          <p>Полный тест целиком или одна из трёх частей по 18 вопросов.</p>
+          <p>Полный тест целиком или одна из трёх частей — как удобнее.</p>
         </div>
         <div class="sets__grid" id="setsGrid"></div>
         <div class="mistakes-wrap" id="mistakesWrap"></div>
@@ -213,7 +204,7 @@
             <span>Выйти</span>
           </button>
           <div class="quiz__meta">
-            <span class="quiz__mode" id="quizMode">Полный зачёт</span>
+            <span class="quiz__mode" id="quizMode">Полный тест</span>
             <span class="quiz__counter"><b id="quizPos">01</b><span class="quiz__slash">/</span><span id="quizTotal">54</span></span>
           </div>
           <div class="quiz__status">
@@ -235,10 +226,9 @@
 
         <div class="quiz__body">
           <article class="qcard" id="qcard" tabindex="-1">
-            <span class="qcard__ghost" id="qGhost" aria-hidden="true">01</span>
             <div class="qcard__head">
               <span class="type-badge" id="qType">Один ответ</span>
-              <span class="qcard__block" id="qBlock">МДК 04.02 · вопрос 1</span>
+              <span class="qcard__block" id="qBlock">вопрос 1</span>
             </div>
             <h2 class="qcard__prompt" id="qPrompt"></h2>
             <p class="qcard__hint" id="qHint" hidden></p>
