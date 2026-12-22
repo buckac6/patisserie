@@ -1,0 +1,34 @@
+{
+  "name": "ПАТИССЕРИ — МДК 04.02",
+  "short_name": "ПАТИССЕРИ",
+  "description": "Тренажёр к дифзачёту по МДК 04.02: 54 вопроса из ФОС о холодных и горячих сладких блюдах, десертах и напитках.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0D0705",
+  "theme_color": "#0D0705",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

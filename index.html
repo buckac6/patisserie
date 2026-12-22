@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0705">
+  <meta name="description" content="ПАТИССЕРИ — тренажёр к дифзачёту по МДК 04.02: 54 вопроса из ФОС о холодных и горячих сладких блюдах, десертах и напитках.">
+  <title>ПАТИССЕРИ — МДК 04.02 · тренажёр к дифзачёту</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ПАТИССЕРИ">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="home">
+
+  <!-- SVG-спрайт -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6l4.9 3.8V5.7L7.6 9.5H4z"/><path d="M16.2 9a4.3 4.3 0 010 6M19 6.4a8 8 0 010 11.2"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6l4.9 3.8V5.7L7.6 9.5H4z"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M12 7.4v6.3M9.4 11.1L12 13.7l2.6-2.6"/><path d="M10.3 18.2h3.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5M7.5 10.6L12 15.1l4.5-4.5"/><path d="M4.5 19.8h15"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.3"/><path d="M3.5 3.8v4.5H8"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M19 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></symbol>
+  </svg>
+
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true">
+    <span class="aura__blob aura__blob--caramel"></span>
+    <span class="aura__blob aura__blob--berry"></span>
+    <span class="aura__blob aura__blob--cocoa"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button" aria-label="ПАТИССЕРИ — на главную">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <defs>
+            <linearGradient id="brandBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFE7C7"/>
+              <stop offset=".55" stop-color="#F3B06B"/>
+              <stop offset="1" stop-color="#E87F6A"/>
+            </linearGradient>
+            <linearGradient id="brandBerry" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF8FA4"/>
+              <stop offset="1" stop-color="#D7375B"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="13" fill="url(#brandBg)"/>
+          <path d="M20 23 C 19 16 15 13 11 13" fill="none" stroke="#4C2415" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 23 C 21 16 25 13 29 13" fill="none" stroke="#4C2415" stroke-width="2" stroke-linecap="round"/>
+          <path d="M20 23 C 24 17 30 17 34 20 C 30 25 24 25 20 23 Z" fill="#6F9F54"/>
+          <circle cx="14.5" cy="28" r="7" fill="url(#brandBerry)"/>
+          <circle cx="27" cy="29" r="6.2" fill="url(#brandBerry)"/>
+          <ellipse cx="12.4" cy="25.6" rx="2" ry="1.3" fill="#FFF" opacity=".55"/>
+          <ellipse cx="25" cy="26.6" rx="1.7" ry="1.1" fill="#FFF" opacity=".45"/>
+        </svg>
+      </span>
+      <span class="brand__text">ПАТИССЕРИ<small>тренажёр · МДК 04.02</small></span>
+    </button>
+    <div class="topbar__right">
+      <span class="topbar__tag">дифзачёт · 54 вопроса</span>
+      <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" aria-label="Выключить звук">
+        <svg class="icon sound-btn__on"><use href="#i-sound-on"></use></svg>
+        <svg class="icon sound-btn__off"><use href="#i-sound-off"></use></svg>
+        <span class="sound-btn__label" id="soundLabel">Звук вкл</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ══════════════ ГЛАВНЫЙ ЭКРАН ══════════════ -->
+    <section class="screen screen--home is-active" id="screen-home" aria-label="Главный экран">
+
+      <div class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Тренажёр к дифференцированному зачёту · МДК 04.02</p>
+          <h1 class="hero__title" aria-label="Сладкие блюда и напитки">
+            <span class="hero__line hero__line--top">Сладкие блюда</span>
+            <span class="hero__line hero__line--em">и напитки</span>
+          </h1>
+          <p class="hero__lead">54 вопроса из официального ФОС по МДК 04.02: теория, алгоритмы и разбор ошибок. Проверяй себя, закрывай пробелы и иди на дифзачёт подготовленным.</p>
+
+          <div class="resume-card" id="resumeCard" hidden>
+            <span class="resume-card__dot" aria-hidden="true"></span>
+            <div class="resume-card__text">
+              <strong>Незаконченный тест</strong>
+              <span id="resumeText">Полный тест · вопрос 1 из 54</span>
+            </div>
+            <button class="btn btn--mini btn--primary" id="resumeBtn" type="button">Продолжить</button>
+            <button class="resume-card__drop" id="resumeDropBtn" type="button" aria-label="Сбросить незаконченный тест">
+              <svg class="icon"><use href="#i-cross"></use></svg>
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" id="heroStartBtn" type="button">
+              <span>Начать тест</span>
+              <svg class="icon"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <button class="btn btn--ghost btn--lg" id="heroModesBtn" type="button">
+              <span>Выбрать режим</span>
+              <svg class="icon"><use href="#i-arrow-down"></use></svg>
+            </button>
+          </div>
+
+          <div class="hero__facts" aria-label="Коротко о тренажёре">
+            <span><b>54</b> вопроса</span>
+            <span><b>3</b> части</span>
+            <span><b>11</b> открытых</span>
+            <span><b>43</b> теста</span>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="board-wrap">
+            <div class="board__glow"></div>
+            <div class="board__ring board__ring--1"></div>
+            <div class="board__ring board__ring--2"></div>
+            <div class="board">
+              <div class="board__head">
+                <span class="board__code">МДК 04.02</span>
+                <span class="board__tag">54 вопроса</span>
+              </div>
+              <div class="board__hero">
+                <span class="board__big">54</span>
+                <div class="board__side">
+                  <strong>вопроса<br>из ФОС</strong>
+                  <span>43 с вариантами<br>11 открытых</span>
+                </div>
+              </div>
+              <ul class="board__topics">
+                <li><span>01</span>Холодные сладкие блюда</li>
+                <li><span>02</span>Горячие сладкие блюда</li>
+                <li><span>03</span>Десерты и выпечка</li>
+                <li><span>04</span>Напитки и кофе</li>
+              </ul>
+              <div class="board__foot">
+                <span>ФОС · ПМ.04</span>
+                <span>3 части по 18</span>
+              </div>
+            </div>
+            <div class="float-chip float-chip--a"><span class="float-chip__dot"></span>ФОС · РКИГ</div>
+            <div class="float-chip float-chip--b">дифзачёт · МДК 04.02</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="sets" id="setsSection" aria-label="Режимы тренировки">
+        <div class="section-head">
+          <h2>Выбери режим</h2>
+          <p>Полный тест целиком или одна из трёх частей по 18 вопросов.</p>
+        </div>
+        <div class="sets__grid" id="setsGrid"></div>
+        <div class="mistakes-wrap" id="mistakesWrap"></div>
+
+        <div class="prefs">
+          <button class="toggle" id="shuffleToggle" type="button" role="switch" aria-checked="true">
+            <span class="toggle__track"><span class="toggle__thumb"></span></span>
+            <span>Перемешивать варианты</span>
+          </button>
+          <p class="prefs__note">Порядок вопросов — как в ФОС. Открытые вопросы оцениваешь сам по эталону.</p>
+        </div>
+      </section>
+
+      <section class="offline" id="offlineCard" aria-label="Офлайн-доступ">
+        <div class="offline__glow" aria-hidden="true"></div>
+        <div class="offline__copy">
+          <span class="type-badge" data-type="multi">работает офлайн</span>
+          <h2>Установить или скачать</h2>
+          <p>Поставь тренажёр приложением: после первого открытия он запускается с иконки даже без интернета. Или скачай одним файлом — удобно открыть на другом устройстве или переслать.</p>
+        </div>
+        <div class="offline__side">
+          <div class="offline__actions">
+            <button class="btn btn--primary" id="installBtn" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-install"></use></svg>
+              <span>Установить приложение</span>
+            </button>
+            <a class="btn btn--soft" id="downloadBtn" href="patisserie-offline.html" download="PATISSERIE-MDK04.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span>Скачать файлом</span>
+            </a>
+          </div>
+          <p class="offline__hint" id="installHint">После первого открытия сайт сохраняется в памяти браузера — интернет больше не обязателен.</p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p>Основано на ФОС ПМ.04 · МДК 04.02 «Процессы приготовления и подготовки к реализации холодных и горячих сладких блюд, десертов разнообразного ассортимента» · 43.01.09 «Повар, кондитер»</p>
+        <p class="foot__offline"><span class="foot__dot"></span>работает офлайн</p>
+      </footer>
+    </section>
+
+    <!-- ══════════════ ЭКРАН ВОПРОСА ══════════════ -->
+    <section class="screen screen--quiz" id="screen-quiz" aria-label="Вопрос">
+      <div class="quiz">
+        <div class="quiz__top">
+          <button class="btn btn--quiet" id="exitBtn" type="button">
+            <svg class="icon"><use href="#i-arrow-left"></use></svg>
+            <span>Выйти</span>
+          </button>
+          <div class="quiz__meta">
+            <span class="quiz__mode" id="quizMode">Полный зачёт</span>
+            <span class="quiz__counter"><b id="quizPos">01</b><span class="quiz__slash">/</span><span id="quizTotal">54</span></span>
+          </div>
+          <div class="quiz__status">
+            <span class="status-pill status-pill--ok" title="Верных ответов">
+              <svg class="icon"><use href="#i-check"></use></svg><b id="quizOk">0</b>
+            </span>
+            <span class="status-pill status-pill--bad" title="Ошибок">
+              <svg class="icon"><use href="#i-cross"></use></svg><b id="quizBad">0</b>
+            </span>
+            <span class="status-pill status-pill--time" title="Время">
+              <svg class="icon"><use href="#i-clock"></use></svg><b id="quizTimer">00:00</b>
+            </span>
+          </div>
+        </div>
+
+        <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0" aria-label="Прогресс">
+          <div class="progress__fill" id="progressFill"></div>
+        </div>
+
+        <div class="quiz__body">
+          <article class="qcard" id="qcard" tabindex="-1">
+            <span class="qcard__ghost" id="qGhost" aria-hidden="true">01</span>
+            <div class="qcard__head">
+              <span class="type-badge" id="qType">Один ответ</span>
+              <span class="qcard__block" id="qBlock">МДК 04.02 · вопрос 1</span>
+            </div>
+            <h2 class="qcard__prompt" id="qPrompt"></h2>
+            <p class="qcard__hint" id="qHint" hidden></p>
+
+            <div class="options" id="qOptions"></div>
+
+            <div class="open" id="qOpen" hidden>
+              <label class="open__label" for="openText">Твой ответ <span>по желанию — для себя</span></label>
+              <textarea id="openText" class="open__text" rows="3" placeholder="Сформулируй ответ, потом сверься с эталоном…"></textarea>
+              <div class="solution" id="solutionBox" hidden></div>
+              <div class="self" id="selfAssess" hidden>
+                <span class="self__q">Получилось вспомнить?</span>
+                <button class="btn btn--know" id="knowBtn" type="button">Знал(а)</button>
+                <button class="btn btn--review" id="reviewBtn" type="button">Повторить</button>
+              </div>
+            </div>
+
+            <div class="feedback" id="feedback" hidden aria-live="polite">
+              <span class="feedback__mark" id="feedbackMark">✓</span>
+              <div class="feedback__body">
+                <strong id="feedbackTitle">Верно</strong>
+                <p id="feedbackText"></p>
+              </div>
+            </div>
+
+            <div class="qcard__actions">
+              <span class="kbd-hint" id="kbdHint">Enter — проверить</span>
+              <button class="btn btn--primary" id="answerBtn" type="button" disabled>
+                <span id="answerBtnLabel">Ответить</span>
+                <svg class="icon"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ ЭКРАН РЕЗУЛЬТАТА ══════════════ -->
+    <section class="screen screen--result" id="screen-result" aria-label="Результат" tabindex="-1">
+      <div class="result">
+        <div class="result__summary">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Результат теста</p>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 260 260" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFE2B8"/>
+                  <stop offset=".5" stop-color="#F2A45E"/>
+                  <stop offset="1" stop-color="#FF5F7E"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring__bg" cx="130" cy="130" r="110"/>
+              <circle class="ring__fill" id="ringFill" cx="130" cy="130" r="110"/>
+            </svg>
+            <div class="ring__center">
+              <span class="ring__percent"><b id="resPercent">0</b><small>%</small></span>
+              <span class="ring__label" id="resFraction">0 из 54</span>
+            </div>
+          </div>
+          <div class="grade-row">
+            <span class="grade-chip" id="resGrade">5</span>
+            <div class="grade-row__text">
+              <strong id="resTitle">Готов к дифзачёту</strong>
+              <p id="resSub">Полный тест · 00:00</p>
+            </div>
+          </div>
+          <div class="result__actions">
+            <button class="btn btn--primary" id="retryBtn" type="button">
+              <svg class="icon"><use href="#i-replay"></use></svg>
+              <span id="retryLabel">Пройти ещё раз</span>
+            </button>
+            <button class="btn btn--soft" id="mistakesBtn" type="button" hidden>
+              <svg class="icon"><use href="#i-target"></use></svg>
+              <span id="mistakesLabel">Работа над ошибками</span>
+            </button>
+            <button class="btn btn--ghost" id="homeBtn" type="button">
+              <svg class="icon"><use href="#i-home"></use></svg>
+              <span>На главную</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="result__panel">
+          <div class="result__tiles">
+            <div class="tile tile--ok">
+              <span class="tile__label">Верно</span>
+              <strong id="tileOk">0</strong>
+            </div>
+            <div class="tile tile--bad">
+              <span class="tile__label">Ошибки</span>
+              <strong id="tileBad">0</strong>
+            </div>
+            <div class="tile">
+              <span class="tile__label">Время</span>
+              <strong id="tileTime">00:00</strong>
+            </div>
+          </div>
+          <div class="review">
+            <div class="review__head">
+              <h3>Разбор ошибок</h3>
+              <span class="review__count" id="reviewCount">0</span>
+            </div>
+            <div class="review__list" id="reviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
