@@ -448,8 +448,17 @@
     openEl.hidden = true;
     answerBtn.disabled = false;
 
+    const cheatEl = $('#qCheat');
+    const cheatList = $('#qCheatList');
+    cheatEl.hidden = true;
+    cheatList.innerHTML = '';
+
     if (q.type === 'open') {
       openEl.hidden = false;
+      if (Array.isArray(q.cheat) && q.cheat.length) {
+        cheatList.innerHTML = q.cheat.map((line) => `<li>${line}</li>`).join('');
+        cheatEl.hidden = false;
+      }
       openText.value = saved && saved.value ? saved.value : '';
       openText.readOnly = !!saved;
       if (saved) {

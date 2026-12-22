@@ -1310,6 +1310,70 @@ svg { display: block; }
   color: #e2cbb7;
 }
 .open__label span { font-weight: 400; color: var(--muted-2); }
+
+/* Шпаргалка к открытому вопросу */
+.cheat {
+  position: relative;
+  margin: 0 0 16px;
+  padding: 12px 15px 13px 17px;
+  border: 1px solid rgba(244, 194, 126, 0.22);
+  border-radius: 15px;
+  background:
+    linear-gradient(135deg, rgba(244, 194, 126, 0.11) 0%, rgba(238, 155, 94, 0.045) 55%, rgba(255, 101, 132, 0.055) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 208, 0.07);
+  animation: feedbackIn 0.35s var(--ease-out) backwards;
+}
+.cheat::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  bottom: 13px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--gold-bright), var(--caramel) 55%, var(--berry));
+  opacity: 0.85;
+}
+.cheat__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.cheat__head .icon { width: 13px; height: 13px; color: var(--gold); }
+.cheat__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cheat__list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 238, 219, 0.9);
+}
+.cheat__list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  opacity: 0.75;
+  transform: rotate(45deg);
+}
+
 .open__text {
   display: block;
   width: 100%;
@@ -2262,6 +2326,13 @@ svg { display: block; }
             <div class="options" id="qOptions"></div>
 
             <div class="open" id="qOpen" hidden>
+              <div class="cheat" id="qCheat" hidden>
+                <div class="cheat__head">
+                  <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+                  <span>Шпаргалка</span>
+                </div>
+                <ul class="cheat__list" id="qCheatList"></ul>
+              </div>
               <label class="open__label" for="openText">Твой ответ <span>по желанию — для себя</span></label>
               <textarea id="openText" class="open__text" rows="3" placeholder="Сформулируй ответ, потом сверься с эталоном…"></textarea>
               <div class="solution" id="solutionBox" hidden></div>
@@ -2389,6 +2460,10 @@ window.PATISSERIE_DATA = {
     /* ── Сет 1 · вопросы 1–18 ── */
     {
       id: 'q01', num: 1, type: 'open',
+      cheat: [
+        'Устройство: чаша + башня с 3–7 ярусами; в чаше нагреватель 60 °C; два переключателя — нагрев и вращение спирального стержня.',
+        'Принцип: загружают 5–15 кг шоколада, он плавится; спираль подаёт массу наверх, она стекает по ярусам (~40 °C) и циркулирует.'
+      ],
       prompt: 'Опишите назначение и принцип действия оборудования «Шоколадный фонтан».',
       solution: [
         { title: 'Устройство', text: 'Шоколадный фонтан состоит из нижней чаши и башни, которая устанавливается на чашу; башня может иметь от 3 до 7 ярусов. В нижней части чаши установлен нагревательный элемент, поддерживающий температуру 60 °C. На лицевой панели два переключателя: один включает нагревательный элемент, второй — вращение спирального стержня.' },
@@ -2437,6 +2512,12 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q06', num: 6, type: 'open',
+      cheat: [
+        'Ягоды протереть → пюре.',
+        'Мезгу залить водой → сварить отвар → процедить.',
+        'На отваре сварить сироп.',
+        'Крахмал заварить, соединить с пюре, охладить.'
+      ],
       prompt: 'Напишите алгоритм приготовления киселя из клубники.',
       steps: [
         'Протирание ягод и получение пюре.',
@@ -2523,6 +2604,12 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q14', num: 14, type: 'open',
+      cheat: [
+        'Желтки растереть с сахаром → + мука и молоко → уварить на водяной бане (не выше 85 °C) до загустения.',
+        'Слегка охладить → соединить со взбитыми белками, аккуратно перемешать.',
+        'Форму смазать, запекать 200–250 °C.',
+        'Сразу после выпекания подать с молоком или сливками.'
+      ],
       prompt: 'Напишите алгоритм приготовления суфле.',
       steps: [
         'Желтки яиц растирают с сахаром.',
@@ -2566,6 +2653,11 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q18', num: 18, type: 'open',
+      cheat: [
+        'Сухари залить водой → закисание ~24 ч.',
+        '+ сахар и дрожжи → брожение 5–6 ч → процедить.',
+        'Добавки по желанию: имбирь, корица, гвоздика, мёд, изюм, мята, душица.'
+      ],
       prompt: 'Алгоритм приготовления хлебного кваса.',
       steps: [
         'Подготовка основного сырья: сухари заливают водой и ставят в тёплое место для закисания примерно на 24 ч.',
@@ -2611,6 +2703,11 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q22', num: 22, type: 'open',
+      cheat: [
+        'Приготовить отвар.',
+        'Сварить сироп, ввести сок.',
+        'Охладить, разлить по порциям.'
+      ],
       prompt: 'Алгоритм приготовления фруктово-ягодных напитков.',
       steps: [
         'Приготовление отвара.',
@@ -2663,6 +2760,12 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q27', num: 27, type: 'open',
+      cheat: [
+        'Подогреть джезву.',
+        'Засыпать кофе + сахар (соль, специи по рецептуре).',
+        'Залить холодной водой, перемешать.',
+        'Нагреть до появления пены (не до кипения), снять с огня; нагрев повторить.'
+      ],
       prompt: 'Алгоритм приготовления кофе по-восточному в джезве.',
       steps: [
         'Подогреть джезву (турку).',
@@ -2674,6 +2777,12 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q28', num: 28, type: 'open',
+      cheat: [
+        'Зажечь горелку → сахар на сковороду, карамелизовать → добавить масло.',
+        'Положить ягоды/фрукты, слегка обжарить, посыпать сахаром.',
+        'Сбрызнуть алкоголем и поджечь.',
+        'Когда алкоголь сгорит — переложить на тарелку, полить соусом со сковороды.'
+      ],
       prompt: 'Фламбирование ягод и фруктов на тележке-фламбе.',
       steps: [
         'Зажигают газовую горелку или спиртовку.',
@@ -2726,6 +2835,11 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q33', num: 33, type: 'open',
+      cheat: [
+        'Отжать сок.',
+        'Мезгу залить водой → сварить отвар → на отваре сварить сироп.',
+        'Заварить крахмал, соединить с соком, охладить.'
+      ],
       prompt: 'Напишите алгоритм приготовления киселя из клюквы.',
       steps: [
         'Отжимание сока.',
@@ -2777,6 +2891,10 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q38', num: 38, type: 'open',
+      cheat: [
+        'Приготовить ягодный/фруктовый сок → + сахар и дрожжи → брожение в тепле.',
+        'Добавки по желанию: имбирь, корица, гвоздика, мёд, изюм, мята, душица.'
+      ],
       prompt: 'Алгоритм приготовления плодово-ягодного кваса.',
       steps: [
         'Приготовление ягодного или фруктового сока.',
@@ -2821,6 +2939,13 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q42', num: 42, type: 'open',
+      cheat: [
+        'Основа: вязкая сладкая каша или замоченные в молоке сухари.',
+        'Желтки растереть с сахаром, белки взбить в пену.',
+        'Желтки + изюм/орехи/цукаты → взбитые белки в 2–3 приёма, аккуратно перемешать.',
+        'Форму смазать, посыпать сухарями, запекать 250–280 °C.',
+        'Охладить, вынуть из формы, подать с соусом.'
+      ],
       prompt: 'Напишите алгоритм приготовления пудинга (запечённого).',
       steps: [
         'Готовят основу пудинга: варят вязкую сладкую кашу или замачивают в молоке сухари.',
@@ -2903,6 +3028,12 @@ window.PATISSERIE_DATA = {
     },
     {
       id: 'q49', num: 49, type: 'open',
+      cheat: [
+        'Сварить отвар.',
+        'Приготовить концентрированный сироп.',
+        'Ввести сок → добавить холодную воду.',
+        'Охладить, разлить.'
+      ],
       prompt: 'Алгоритм приготовления лимонада.',
       steps: [
         'Приготовление отвара.',
@@ -3419,8 +3550,17 @@ window.PATISSERIE_DATA = {
     openEl.hidden = true;
     answerBtn.disabled = false;
 
+    const cheatEl = $('#qCheat');
+    const cheatList = $('#qCheatList');
+    cheatEl.hidden = true;
+    cheatList.innerHTML = '';
+
     if (q.type === 'open') {
       openEl.hidden = false;
+      if (Array.isArray(q.cheat) && q.cheat.length) {
+        cheatList.innerHTML = q.cheat.map((line) => `<li>${line}</li>`).join('');
+        cheatEl.hidden = false;
+      }
       openText.value = saved && saved.value ? saved.value : '';
       openText.readOnly = !!saved;
       if (saved) {
