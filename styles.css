@@ -1297,11 +1297,10 @@ svg { display: block; }
 }
 .open__label span { font-weight: 400; color: var(--muted-2); }
 
-/* Шпаргалка к открытому вопросу */
+/* Шпаргалка: сворачиваемая плашка с кратким ответом */
 .cheat {
   position: relative;
-  margin: 0 0 16px;
-  padding: 12px 15px 13px 17px;
+  margin: 16px 0 18px;
   border: 1px solid rgba(244, 194, 126, 0.22);
   border-radius: 15px;
   background:
@@ -1313,29 +1312,68 @@ svg { display: block; }
   content: '';
   position: absolute;
   left: 0;
-  top: 13px;
-  bottom: 13px;
+  top: 11px;
+  bottom: 11px;
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: linear-gradient(180deg, var(--gold-bright), var(--caramel) 55%, var(--berry));
   opacity: 0.85;
+  pointer-events: none;
 }
-.cheat__head {
+.cheat__toggle {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 8px;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 13px 12px 17px;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  cursor: pointer;
   font-family: var(--font-body);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
+  text-align: left;
   color: var(--gold-bright);
+  transition: color 0.2s;
 }
-.cheat__head .icon { width: 13px; height: 13px; color: var(--gold); }
+.cheat__toggle:hover { color: #fff4e4; }
+.cheat__toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.cheat__ico { width: 13px; height: 13px; flex: none; color: var(--gold); }
+.cheat__title { flex: 1; }
+.cheat__state {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--muted-2);
+}
+.cheat__chev {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--gold);
+  transition: transform 0.28s var(--ease);
+}
+.cheat:not(.is-closed) .cheat__chev { transform: rotate(180deg); }
+.cheat__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s var(--ease), opacity 0.22s var(--ease);
+}
+.cheat:not(.is-closed) .cheat__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.cheat__inner {
+  min-height: 0;
+  overflow: hidden;
+}
 .cheat__list {
   margin: 0;
-  padding: 0;
+  padding: 0 16px 13px 17px;
   list-style: none;
   display: flex;
   flex-direction: column;

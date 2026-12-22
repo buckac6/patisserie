@@ -91,9 +91,10 @@
 
   /* ───────────── Состояние ───────────── */
 
-  let prefs = Object.assign({ shuffle: true, sound: true }, loadJSON(KEYS.prefs, {}));
+  let prefs = Object.assign({ shuffle: true, sound: true, cheatOpen: false }, loadJSON(KEYS.prefs, {}));
   if (typeof prefs.shuffle !== 'boolean') prefs.shuffle = true;
   if (typeof prefs.sound !== 'boolean') prefs.sound = true;
+  if (typeof prefs.cheatOpen !== 'boolean') prefs.cheatOpen = false;
 
   let best = loadJSON(KEYS.best, {});
   if (!best || typeof best !== 'object' || Array.isArray(best)) best = {};
@@ -450,15 +451,18 @@
 
     const cheatEl = $('#qCheat');
     const cheatList = $('#qCheatList');
-    cheatEl.hidden = true;
-    cheatList.innerHTML = '';
+    const cheat = cheatLines(q);
+    if (cheat.length) {
+      cheatList.innerHTML = cheat.map((line) => `<li>${line}</li>`).join('');
+      cheatEl.hidden = false;
+      syncCheatUI();
+    } else {
+      cheatEl.hidden = true;
+      cheatList.innerHTML = '';
+    }
 
     if (q.type === 'open') {
       openEl.hidden = false;
-      if (Array.isArray(q.cheat) && q.cheat.length) {
-        cheatList.innerHTML = q.cheat.map((line) => `<li>${line}</li>`).join('');
-        cheatEl.hidden = false;
-      }
       openText.value = saved && saved.value ? saved.value : '';
       openText.readOnly = !!saved;
       if (saved) {
@@ -587,6 +591,29 @@
     if (label) label.textContent = isLast ? 'К результату' : 'Дальше';
     const hint = $('#kbdHint');
     if (hint) hint.textContent = 'Enter — дальше';
+  }
+
+  /* ───────────── Шпаргалка ───────────── */
+
+  function cheatLines(q) {
+    if (Array.isArray(q.cheat) && q.cheat.length) return q.cheat;
+    if (q.type === 'open') return [];
+    const right = (q.options || []).filter((o) => o.correct).map((o) => o.text);
+    const lines = [];
+    if (right.length) lines.push('Правильный ответ: ' + right.join(' + ') + '.');
+    if (q.why) lines.push(q.why);
+    return lines;
+  }
+
+  function syncCheatUI() {
+    const el = $('#qCheat');
+    if (!el) return;
+    const open = !!prefs.cheatOpen;
+    el.classList.toggle('is-closed', !open);
+    const btn = $('#qCheatToggle');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    const state = $('#qCheatState');
+    if (state) state.textContent = open ? 'скрыть' : 'показать';
   }
 
   /* ───────────── Проверка и отрисовка результата ответа ───────────── */
@@ -1234,6 +1261,16 @@
         prefs.shuffle = !prefs.shuffle;
         savePrefs();
         syncPrefsUI();
+        playClick();
+      });
+    }
+
+    const cheatToggle = $('#qCheatToggle');
+    if (cheatToggle) {
+      cheatToggle.addEventListener('click', () => {
+        prefs.cheatOpen = !prefs.cheatOpen;
+        savePrefs();
+        syncCheatUI();
         playClick();
       });
     }

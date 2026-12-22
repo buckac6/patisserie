@@ -1311,11 +1311,10 @@ svg { display: block; }
 }
 .open__label span { font-weight: 400; color: var(--muted-2); }
 
-/* Шпаргалка к открытому вопросу */
+/* Шпаргалка: сворачиваемая плашка с кратким ответом */
 .cheat {
   position: relative;
-  margin: 0 0 16px;
-  padding: 12px 15px 13px 17px;
+  margin: 16px 0 18px;
   border: 1px solid rgba(244, 194, 126, 0.22);
   border-radius: 15px;
   background:
@@ -1327,29 +1326,68 @@ svg { display: block; }
   content: '';
   position: absolute;
   left: 0;
-  top: 13px;
-  bottom: 13px;
+  top: 11px;
+  bottom: 11px;
   width: 3px;
   border-radius: 0 3px 3px 0;
   background: linear-gradient(180deg, var(--gold-bright), var(--caramel) 55%, var(--berry));
   opacity: 0.85;
+  pointer-events: none;
 }
-.cheat__head {
+.cheat__toggle {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 8px;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 13px 12px 17px;
+  border: 0;
+  border-radius: 15px;
+  background: none;
+  cursor: pointer;
   font-family: var(--font-body);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.17em;
   text-transform: uppercase;
+  text-align: left;
   color: var(--gold-bright);
+  transition: color 0.2s;
 }
-.cheat__head .icon { width: 13px; height: 13px; color: var(--gold); }
+.cheat__toggle:hover { color: #fff4e4; }
+.cheat__toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.cheat__ico { width: 13px; height: 13px; flex: none; color: var(--gold); }
+.cheat__title { flex: 1; }
+.cheat__state {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--muted-2);
+}
+.cheat__chev {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--gold);
+  transition: transform 0.28s var(--ease);
+}
+.cheat:not(.is-closed) .cheat__chev { transform: rotate(180deg); }
+.cheat__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s var(--ease), opacity 0.22s var(--ease);
+}
+.cheat:not(.is-closed) .cheat__body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.cheat__inner {
+  min-height: 0;
+  overflow: hidden;
+}
 .cheat__list {
   margin: 0;
-  padding: 0;
+  padding: 0 16px 13px 17px;
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -2323,16 +2361,23 @@ svg { display: block; }
             <h2 class="qcard__prompt" id="qPrompt"></h2>
             <p class="qcard__hint" id="qHint" hidden></p>
 
+            <div class="cheat is-closed" id="qCheat" hidden>
+              <button class="cheat__toggle" id="qCheatToggle" type="button" aria-expanded="false" aria-controls="qCheatBody">
+                <svg class="icon cheat__ico" aria-hidden="true"><use href="#i-spark"></use></svg>
+                <span class="cheat__title">Шпаргалка</span>
+                <span class="cheat__state" id="qCheatState">показать</span>
+                <svg class="icon cheat__chev" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+              </button>
+              <div class="cheat__body" id="qCheatBody">
+                <div class="cheat__inner">
+                  <ul class="cheat__list" id="qCheatList"></ul>
+                </div>
+              </div>
+            </div>
+
             <div class="options" id="qOptions"></div>
 
             <div class="open" id="qOpen" hidden>
-              <div class="cheat" id="qCheat" hidden>
-                <div class="cheat__head">
-                  <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
-                  <span>Шпаргалка</span>
-                </div>
-                <ul class="cheat__list" id="qCheatList"></ul>
-              </div>
               <label class="open__label" for="openText">Твой ответ <span>по желанию — для себя</span></label>
               <textarea id="openText" class="open__text" rows="3" placeholder="Сформулируй ответ, потом сверься с эталоном…"></textarea>
               <div class="solution" id="solutionBox" hidden></div>
@@ -3193,9 +3238,10 @@ window.PATISSERIE_DATA = {
 
   /* ───────────── Состояние ───────────── */
 
-  let prefs = Object.assign({ shuffle: true, sound: true }, loadJSON(KEYS.prefs, {}));
+  let prefs = Object.assign({ shuffle: true, sound: true, cheatOpen: false }, loadJSON(KEYS.prefs, {}));
   if (typeof prefs.shuffle !== 'boolean') prefs.shuffle = true;
   if (typeof prefs.sound !== 'boolean') prefs.sound = true;
+  if (typeof prefs.cheatOpen !== 'boolean') prefs.cheatOpen = false;
 
   let best = loadJSON(KEYS.best, {});
   if (!best || typeof best !== 'object' || Array.isArray(best)) best = {};
@@ -3552,15 +3598,18 @@ window.PATISSERIE_DATA = {
 
     const cheatEl = $('#qCheat');
     const cheatList = $('#qCheatList');
-    cheatEl.hidden = true;
-    cheatList.innerHTML = '';
+    const cheat = cheatLines(q);
+    if (cheat.length) {
+      cheatList.innerHTML = cheat.map((line) => `<li>${line}</li>`).join('');
+      cheatEl.hidden = false;
+      syncCheatUI();
+    } else {
+      cheatEl.hidden = true;
+      cheatList.innerHTML = '';
+    }
 
     if (q.type === 'open') {
       openEl.hidden = false;
-      if (Array.isArray(q.cheat) && q.cheat.length) {
-        cheatList.innerHTML = q.cheat.map((line) => `<li>${line}</li>`).join('');
-        cheatEl.hidden = false;
-      }
       openText.value = saved && saved.value ? saved.value : '';
       openText.readOnly = !!saved;
       if (saved) {
@@ -3689,6 +3738,29 @@ window.PATISSERIE_DATA = {
     if (label) label.textContent = isLast ? 'К результату' : 'Дальше';
     const hint = $('#kbdHint');
     if (hint) hint.textContent = 'Enter — дальше';
+  }
+
+  /* ───────────── Шпаргалка ───────────── */
+
+  function cheatLines(q) {
+    if (Array.isArray(q.cheat) && q.cheat.length) return q.cheat;
+    if (q.type === 'open') return [];
+    const right = (q.options || []).filter((o) => o.correct).map((o) => o.text);
+    const lines = [];
+    if (right.length) lines.push('Правильный ответ: ' + right.join(' + ') + '.');
+    if (q.why) lines.push(q.why);
+    return lines;
+  }
+
+  function syncCheatUI() {
+    const el = $('#qCheat');
+    if (!el) return;
+    const open = !!prefs.cheatOpen;
+    el.classList.toggle('is-closed', !open);
+    const btn = $('#qCheatToggle');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
+    const state = $('#qCheatState');
+    if (state) state.textContent = open ? 'скрыть' : 'показать';
   }
 
   /* ───────────── Проверка и отрисовка результата ответа ───────────── */
@@ -4336,6 +4408,16 @@ window.PATISSERIE_DATA = {
         prefs.shuffle = !prefs.shuffle;
         savePrefs();
         syncPrefsUI();
+        playClick();
+      });
+    }
+
+    const cheatToggle = $('#qCheatToggle');
+    if (cheatToggle) {
+      cheatToggle.addEventListener('click', () => {
+        prefs.cheatOpen = !prefs.cheatOpen;
+        savePrefs();
+        syncCheatUI();
         playClick();
       });
     }
