@@ -33,6 +33,9 @@
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M19 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h11.6l-1.5 6.6a3.3 3.3 0 01-3.2 2.6h-2.2a3.3 3.3 0 01-3.2-2.6L6.2 8z"/><path d="M5 8h14"/><path d="M12 17.2V20"/><path d="M8.4 20h7.2"/><circle cx="12" cy="4.6" r="1.5"/></symbol>
+    <symbol id="i-cocoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.2h11v5.3a4.2 4.2 0 01-4.2 4.2H9.2A4.2 4.2 0 015 14.5V9.2z"/><path d="M16 10.5h2.1a2.4 2.4 0 010 4.8H16"/><path d="M3.8 20.8h14"/><path d="M8.2 6.2c0-1 1-1.2 1-2.2M12.2 6.2c0-1 1-1.2 1-2.2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c1.5 3 4.8 4.9 4.8 9a4.8 4.8 0 01-9.6 0c0-2 .8-3.5 2.1-4.8.4 1.3 1.1 2.1 2 2.5C11.4 7.7 11.5 5.2 12 3.2z"/><path d="M12 14.4c.9 1 1.4 1.8 1.4 2.7a1.4 1.4 0 01-2.8 0c0-.9.5-1.7 1.4-2.7z"/></symbol>
   </svg>
 
   <canvas id="bg" class="bg" aria-hidden="true"></canvas>
@@ -40,6 +43,7 @@
     <span class="aura__blob aura__blob--caramel"></span>
     <span class="aura__blob aura__blob--berry"></span>
     <span class="aura__blob aura__blob--cocoa"></span>
+    <span class="aura__mesh"></span>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -150,6 +154,35 @@
         </div>
       </div>
 
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>желе</span><span class="marquee__sep"></span>
+            <span>кисели</span><span class="marquee__sep"></span>
+            <span>суфле</span><span class="marquee__sep"></span>
+            <span>пудинги</span><span class="marquee__sep"></span>
+            <span>тирамису</span><span class="marquee__sep"></span>
+            <span>фондан</span><span class="marquee__sep"></span>
+            <span>сорберт</span><span class="marquee__sep"></span>
+            <span>коктейли</span><span class="marquee__sep"></span>
+            <span>кофе</span><span class="marquee__sep"></span>
+            <span>глинтвейн</span><span class="marquee__sep"></span>
+          </div>
+          <div class="marquee__group">
+            <span>желе</span><span class="marquee__sep"></span>
+            <span>кисели</span><span class="marquee__sep"></span>
+            <span>суфле</span><span class="marquee__sep"></span>
+            <span>пудинги</span><span class="marquee__sep"></span>
+            <span>тирамису</span><span class="marquee__sep"></span>
+            <span>фондан</span><span class="marquee__sep"></span>
+            <span>сорберт</span><span class="marquee__sep"></span>
+            <span>коктейли</span><span class="marquee__sep"></span>
+            <span>кофе</span><span class="marquee__sep"></span>
+            <span>глинтвейн</span><span class="marquee__sep"></span>
+          </div>
+        </div>
+      </div>
+
       <section class="sets" id="setsSection" aria-label="Режимы тренировки">
         <div class="section-head">
           <h2>Выбери режим</h2>
@@ -226,6 +259,7 @@
 
         <div class="quiz__body">
           <article class="qcard" id="qcard" tabindex="-1">
+            <span class="qcard__decor" aria-hidden="true"></span>
             <div class="qcard__head">
               <span class="type-badge" id="qType">Один ответ</span>
               <span class="qcard__block" id="qBlock">вопрос 1</span>

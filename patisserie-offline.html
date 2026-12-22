@@ -390,7 +390,7 @@ svg { display: block; }
   align-items: center;
   gap: clamp(24px, 4vw, 60px);
   min-height: min(710px, calc(100vh - 150px));
-  padding-bottom: clamp(48px, 6vh, 86px);
+  padding-bottom: clamp(30px, 4vh, 58px);
 }
 
 .eyebrow {
@@ -1661,6 +1661,192 @@ svg { display: block; }
 .review-empty strong { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: -0.015em; color: #fff3e5; }
 .review-empty span { max-width: 38ch; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 
+/* ───────────── Визуальные штрихи ───────────── */
+
+.aura::before {
+  content: '';
+  position: absolute;
+  top: -32vh;
+  right: -12vw;
+  width: 64vw;
+  height: 95vh;
+  background: radial-gradient(ellipse at top, rgba(255, 178, 104, 0.2) 0%, rgba(255, 178, 104, 0) 62%);
+  filter: blur(10px);
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+.aura__mesh {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 226, 190, 0.16) 1px, transparent 1.2px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(75% 60% at 50% 34%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(75% 60% at 50% 34%, #000 0%, transparent 100%);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Бегущая строка с темами */
+.marquee {
+  position: relative;
+  margin: 0 -32px 36px;
+  padding: 16px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 224, 190, 0.08);
+  border-bottom: 1px solid rgba(255, 224, 190, 0.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(255, 230, 204, 0.48);
+  white-space: nowrap;
+}
+.marquee__sep {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  opacity: 0.6;
+  transform: rotate(45deg);
+}
+
+/* Живой билет */
+.board-wrap { perspective: 1100px; }
+.board { transform-style: preserve-3d; will-change: transform; }
+.board.is-tilting { transition: transform 0.12s ease-out; }
+.board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 20%) var(--my, 0%), rgba(255, 238, 210, 0.14), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+/* Иконки на карточках режимов */
+.set-card { min-height: 238px; }
+.set-card__top { align-items: flex-start; justify-content: flex-start; gap: 12px; }
+.set-card__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(var(--accent-rgb), 0.26);
+  border-radius: 13px;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  transition: transform 0.35s var(--ease), background 0.3s, box-shadow 0.3s;
+}
+.set-card__icon .icon { width: 20px; height: 20px; }
+.set-card:hover .set-card__icon {
+  transform: translateY(-2px) rotate(-4deg);
+  background: rgba(var(--accent-rgb), 0.17);
+  box-shadow: 0 0 24px -6px rgba(var(--accent-rgb), 0.5);
+}
+.set-card__meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.set-card__best { text-align: left; }
+.set-card__title { margin-top: 18px; }
+
+/* Декор офлайн-блока */
+.offline::after {
+  content: '';
+  position: absolute;
+  right: -90px;
+  bottom: -140px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 190, 0.09);
+  box-shadow: 0 0 0 34px rgba(255, 224, 190, 0.025), 0 0 0 68px rgba(255, 224, 190, 0.018);
+  pointer-events: none;
+}
+
+/* Экран вопроса: угол-декор и подсветка после ответа */
+.qcard { transition: border-color 0.35s, box-shadow 0.35s; }
+.qcard__decor {
+  position: absolute;
+  top: -96px;
+  right: -96px;
+  z-index: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 220, 176, 0.1);
+  pointer-events: none;
+}
+.qcard__decor::before {
+  content: '';
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 220, 176, 0.13);
+}
+.qcard__decor::after {
+  content: '';
+  position: absolute;
+  inset: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 166, 100, 0.16), transparent 70%);
+}
+.qcard.is-correct {
+  border-color: rgba(184, 228, 139, 0.38);
+  box-shadow: 0 44px 96px -42px rgba(0, 0, 0, 0.85), 0 0 70px -30px rgba(184, 228, 139, 0.34), inset 0 1px 0 rgba(236, 255, 214, 0.1);
+}
+.qcard.is-wrong {
+  border-color: rgba(255, 124, 144, 0.38);
+  box-shadow: 0 44px 96px -42px rgba(0, 0, 0, 0.85), 0 0 70px -30px rgba(255, 124, 144, 0.32), inset 0 1px 0 rgba(255, 226, 230, 0.09);
+}
+
+/* Эталон появляется по шагам */
+.solution__steps li,
+.solution__text {
+  animation: solIn 0.35s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 70ms);
+}
+
+/* Результат: кольцо и верхняя линия панели */
+.ring-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 224, 190, 0.11);
+  pointer-events: none;
+}
+.result__panel { position: relative; }
+.result__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 224, 173, 0.7), rgba(255, 101, 132, 0.55), transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
 /* ───────────── Анимации ───────────── */
 
 @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1674,6 +1860,8 @@ svg { display: block; }
 @keyframes driftA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-5vw, 5vw, 0) scale(1.08); } }
 @keyframes driftB { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(5vw, -4vw, 0) scale(1.1); } }
 @keyframes driftC { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-4vw, -4vw, 0) scale(1.06); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes solIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ───────────── Адаптив ───────────── */
 
@@ -1685,7 +1873,7 @@ svg { display: block; }
 
 @media (max-width: 980px) {
   .screen--home { padding-top: 30px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding-bottom: 52px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding-bottom: 28px; }
   .hero__copy { max-width: 680px; }
   .hero__visual { min-height: 0; padding: 18px 0 8px; }
   .board-wrap { width: min(100%, 460px); }
@@ -1788,6 +1976,22 @@ svg { display: block; }
   .mistake-row__meta { margin-left: 0; }
 }
 
+/* Визуальные штрихи на узких экранах */
+@media (max-width: 760px) {
+  .marquee { margin-left: -18px; margin-right: -18px; margin-bottom: 28px; padding: 14px 0; }
+  .marquee__group { gap: 20px; padding-right: 20px; font-size: 10.5px; letter-spacing: 0.14em; }
+}
+@media (max-width: 620px) {
+  .set-card__icon { width: 38px; height: 38px; border-radius: 12px; }
+  .set-card__icon .icon { width: 18px; height: 18px; }
+  .set-card__title { margin-top: 15px; }
+  .qcard__decor { width: 230px; height: 230px; top: -76px; right: -76px; }
+  .ring-wrap::before { inset: -10px; }
+}
+@media (max-width: 420px) {
+  .marquee__group { font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -1796,7 +2000,8 @@ svg { display: block; }
     animation-delay: 0ms !important;
     transition-duration: 0.001ms !important;
   }
-  .board__ring--2, .float-chip { animation: none !important; }
+  .board__ring--2, .float-chip, .marquee__track, .solution__steps li, .solution__text { animation: none !important; }
+  .board, .board.is-tilting { transform: rotate(-2.5deg) !important; transition: none !important; }
 }
 
   </style>
@@ -1820,6 +2025,9 @@ svg { display: block; }
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5h4v5"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/><path d="M19 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h11.6l-1.5 6.6a3.3 3.3 0 01-3.2 2.6h-2.2a3.3 3.3 0 01-3.2-2.6L6.2 8z"/><path d="M5 8h14"/><path d="M12 17.2V20"/><path d="M8.4 20h7.2"/><circle cx="12" cy="4.6" r="1.5"/></symbol>
+    <symbol id="i-cocoa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9.2h11v5.3a4.2 4.2 0 01-4.2 4.2H9.2A4.2 4.2 0 015 14.5V9.2z"/><path d="M16 10.5h2.1a2.4 2.4 0 010 4.8H16"/><path d="M3.8 20.8h14"/><path d="M8.2 6.2c0-1 1-1.2 1-2.2M12.2 6.2c0-1 1-1.2 1-2.2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c1.5 3 4.8 4.9 4.8 9a4.8 4.8 0 01-9.6 0c0-2 .8-3.5 2.1-4.8.4 1.3 1.1 2.1 2 2.5C11.4 7.7 11.5 5.2 12 3.2z"/><path d="M12 14.4c.9 1 1.4 1.8 1.4 2.7a1.4 1.4 0 01-2.8 0c0-.9.5-1.7 1.4-2.7z"/></symbol>
   </svg>
 
   <canvas id="bg" class="bg" aria-hidden="true"></canvas>
@@ -1827,6 +2035,7 @@ svg { display: block; }
     <span class="aura__blob aura__blob--caramel"></span>
     <span class="aura__blob aura__blob--berry"></span>
     <span class="aura__blob aura__blob--cocoa"></span>
+    <span class="aura__mesh"></span>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -1937,6 +2146,35 @@ svg { display: block; }
         </div>
       </div>
 
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>желе</span><span class="marquee__sep"></span>
+            <span>кисели</span><span class="marquee__sep"></span>
+            <span>суфле</span><span class="marquee__sep"></span>
+            <span>пудинги</span><span class="marquee__sep"></span>
+            <span>тирамису</span><span class="marquee__sep"></span>
+            <span>фондан</span><span class="marquee__sep"></span>
+            <span>сорберт</span><span class="marquee__sep"></span>
+            <span>коктейли</span><span class="marquee__sep"></span>
+            <span>кофе</span><span class="marquee__sep"></span>
+            <span>глинтвейн</span><span class="marquee__sep"></span>
+          </div>
+          <div class="marquee__group">
+            <span>желе</span><span class="marquee__sep"></span>
+            <span>кисели</span><span class="marquee__sep"></span>
+            <span>суфле</span><span class="marquee__sep"></span>
+            <span>пудинги</span><span class="marquee__sep"></span>
+            <span>тирамису</span><span class="marquee__sep"></span>
+            <span>фондан</span><span class="marquee__sep"></span>
+            <span>сорберт</span><span class="marquee__sep"></span>
+            <span>коктейли</span><span class="marquee__sep"></span>
+            <span>кофе</span><span class="marquee__sep"></span>
+            <span>глинтвейн</span><span class="marquee__sep"></span>
+          </div>
+        </div>
+      </div>
+
       <section class="sets" id="setsSection" aria-label="Режимы тренировки">
         <div class="section-head">
           <h2>Выбери режим</h2>
@@ -2013,6 +2251,7 @@ svg { display: block; }
 
         <div class="quiz__body">
           <article class="qcard" id="qcard" tabindex="-1">
+            <span class="qcard__decor" aria-hidden="true"></span>
             <div class="qcard__head">
               <span class="type-badge" id="qType">Один ответ</span>
               <span class="qcard__block" id="qBlock">вопрос 1</span>
@@ -2757,19 +2996,19 @@ window.PATISSERIE_DATA = {
 
   const CARD_MODES = [
     {
-      mode: 'full', label: 'полный тест', title: 'Полный тест',
+      mode: 'full', label: 'полный тест', title: 'Полный тест', icon: 'i-spark',
       desc: 'Все вопросы ФОС подряд: теория, алгоритмы и разбор', cta: 'Начать тест'
     },
     {
-      mode: 'set1', label: 'часть первая', title: 'Желе, кисели и суфле',
+      mode: 'set1', label: 'часть первая', title: 'Желе, кисели и суфле', icon: 'i-cup',
       desc: 'Кремы, самбуки, выпечка и первые десерты', cta: 'Начать часть'
     },
     {
-      mode: 'set2', label: 'часть вторая', title: 'Тирамису, фондан и напитки',
+      mode: 'set2', label: 'часть вторая', title: 'Тирамису, фондан и напитки', icon: 'i-cocoa',
       desc: 'Крюшон, квас, кофе по-восточному и муссы', cta: 'Начать часть'
     },
     {
-      mode: 'set3', label: 'часть третья', title: 'Фондю, сорберт и кофе',
+      mode: 'set3', label: 'часть третья', title: 'Фондю, сорберт и кофе', icon: 'i-flame',
       desc: 'Пудинг, тирамису, коктейли и глинтвейн', cta: 'Начать часть'
     }
   ];
@@ -3049,12 +3288,17 @@ window.PATISSERIE_DATA = {
   function renderHome() {
     const grid = $('#setsGrid');
     if (grid) {
-      grid.innerHTML = CARD_MODES.map((c) => `
+      grid.innerHTML = CARD_MODES.map((c) => {
+        const best = bestText(c.mode);
+        return `
         <button class="set-card set-card--${c.mode}" data-mode="${c.mode}" type="button">
           <span class="set-card__glow" aria-hidden="true"></span>
           <span class="set-card__top">
-            <span class="set-card__label">${c.label}</span>
-            <span class="set-card__best">${bestText(c.mode)}</span>
+            <span class="set-card__icon" aria-hidden="true"><svg class="icon"><use href="#${c.icon}"></use></svg></span>
+            <span class="set-card__meta">
+              <span class="set-card__label">${c.label}</span>
+              ${best ? `<span class="set-card__best">${best}</span>` : ''}
+            </span>
           </span>
           <span class="set-card__title">${c.title}</span>
           <span class="set-card__desc">${c.desc}</span>
@@ -3063,7 +3307,8 @@ window.PATISSERIE_DATA = {
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </span>
         </button>
-      `).join('');
+      `;
+      }).join('');
     }
 
     const wrap = $('#mistakesWrap');
@@ -3106,11 +3351,11 @@ window.PATISSERIE_DATA = {
   function solutionHtml(q) {
     const out = ['<div class="solution__top">Эталон из ФОС</div>'];
     if (Array.isArray(q.steps)) {
-      out.push('<ol class="solution__steps">' + q.steps.map((s) => `<li>${s}</li>`).join('') + '</ol>');
+      out.push('<ol class="solution__steps">' + q.steps.map((s, i) => `<li style="--i:${i}">${s}</li>`).join('') + '</ol>');
     }
     if (Array.isArray(q.solution)) {
-      q.solution.forEach((p) => {
-        out.push(`<p class="solution__text"><strong>${p.title}.</strong> ${p.text}</p>`);
+      q.solution.forEach((p, i) => {
+        out.push(`<p class="solution__text" style="--i:${i}"><strong>${p.title}.</strong> ${p.text}</p>`);
       });
     }
     return out.join('');
@@ -3140,7 +3385,7 @@ window.PATISSERIE_DATA = {
     progressEl.setAttribute('aria-valuenow', String(state.index + 1));
 
     const qcard = $('#qcard');
-    qcard.classList.remove('anim');
+    qcard.classList.remove('anim', 'is-correct', 'is-wrong');
     void qcard.offsetWidth;
     qcard.classList.add('anim');
 
@@ -3372,6 +3617,11 @@ window.PATISSERIE_DATA = {
     updateCounts();
     paintAnswer(q, !!answer.correct);
     setNextButton();
+    const qcard = $('#qcard');
+    if (qcard) {
+      qcard.classList.remove('is-correct', 'is-wrong');
+      qcard.classList.add(answer.correct ? 'is-correct' : 'is-wrong');
+    }
     saveSession();
     if (prefs.sound) {
       if (answer.correct) sound.correct();
@@ -4074,10 +4324,37 @@ window.PATISSERIE_DATA = {
     window.addEventListener('pagehide', saveOnUnload);
   }
 
+  /* ───────────── Живой билет на главной ───────────── */
+
+  function initBoardTilt() {
+    const wrap = $('.board-wrap');
+    const board = $('.board');
+    if (!wrap || !board || reduceMotion) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    wrap.addEventListener('pointermove', (e) => {
+      if (currentScreen() !== 'home') return;
+      const r = wrap.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      const ry = clamp(dx * 10, -7, 7);
+      const rx = clamp(-dy * 8, -6, 6);
+      board.classList.add('is-tilting');
+      board.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(-2.5deg) translateY(-3px)`;
+      board.style.setProperty('--mx', `${((dx + 0.5) * 100).toFixed(1)}%`);
+      board.style.setProperty('--my', `${((dy + 0.5) * 100).toFixed(1)}%`);
+    });
+    wrap.addEventListener('pointerleave', () => {
+      board.classList.remove('is-tilting');
+      board.style.transform = '';
+    });
+  }
+
   /* ───────────── Старт ───────────── */
 
   function init() {
     initBackground();
+    initBoardTilt();
     bindEvents();
     initPwa();
     syncPrefsUI();

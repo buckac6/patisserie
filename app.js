@@ -25,19 +25,19 @@
 
   const CARD_MODES = [
     {
-      mode: 'full', label: 'полный тест', title: 'Полный тест',
+      mode: 'full', label: 'полный тест', title: 'Полный тест', icon: 'i-spark',
       desc: 'Все вопросы ФОС подряд: теория, алгоритмы и разбор', cta: 'Начать тест'
     },
     {
-      mode: 'set1', label: 'часть первая', title: 'Желе, кисели и суфле',
+      mode: 'set1', label: 'часть первая', title: 'Желе, кисели и суфле', icon: 'i-cup',
       desc: 'Кремы, самбуки, выпечка и первые десерты', cta: 'Начать часть'
     },
     {
-      mode: 'set2', label: 'часть вторая', title: 'Тирамису, фондан и напитки',
+      mode: 'set2', label: 'часть вторая', title: 'Тирамису, фондан и напитки', icon: 'i-cocoa',
       desc: 'Крюшон, квас, кофе по-восточному и муссы', cta: 'Начать часть'
     },
     {
-      mode: 'set3', label: 'часть третья', title: 'Фондю, сорберт и кофе',
+      mode: 'set3', label: 'часть третья', title: 'Фондю, сорберт и кофе', icon: 'i-flame',
       desc: 'Пудинг, тирамису, коктейли и глинтвейн', cta: 'Начать часть'
     }
   ];
@@ -317,12 +317,17 @@
   function renderHome() {
     const grid = $('#setsGrid');
     if (grid) {
-      grid.innerHTML = CARD_MODES.map((c) => `
+      grid.innerHTML = CARD_MODES.map((c) => {
+        const best = bestText(c.mode);
+        return `
         <button class="set-card set-card--${c.mode}" data-mode="${c.mode}" type="button">
           <span class="set-card__glow" aria-hidden="true"></span>
           <span class="set-card__top">
-            <span class="set-card__label">${c.label}</span>
-            <span class="set-card__best">${bestText(c.mode)}</span>
+            <span class="set-card__icon" aria-hidden="true"><svg class="icon"><use href="#${c.icon}"></use></svg></span>
+            <span class="set-card__meta">
+              <span class="set-card__label">${c.label}</span>
+              ${best ? `<span class="set-card__best">${best}</span>` : ''}
+            </span>
           </span>
           <span class="set-card__title">${c.title}</span>
           <span class="set-card__desc">${c.desc}</span>
@@ -331,7 +336,8 @@
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
           </span>
         </button>
-      `).join('');
+      `;
+      }).join('');
     }
 
     const wrap = $('#mistakesWrap');
@@ -374,11 +380,11 @@
   function solutionHtml(q) {
     const out = ['<div class="solution__top">Эталон из ФОС</div>'];
     if (Array.isArray(q.steps)) {
-      out.push('<ol class="solution__steps">' + q.steps.map((s) => `<li>${s}</li>`).join('') + '</ol>');
+      out.push('<ol class="solution__steps">' + q.steps.map((s, i) => `<li style="--i:${i}">${s}</li>`).join('') + '</ol>');
     }
     if (Array.isArray(q.solution)) {
-      q.solution.forEach((p) => {
-        out.push(`<p class="solution__text"><strong>${p.title}.</strong> ${p.text}</p>`);
+      q.solution.forEach((p, i) => {
+        out.push(`<p class="solution__text" style="--i:${i}"><strong>${p.title}.</strong> ${p.text}</p>`);
       });
     }
     return out.join('');
@@ -408,7 +414,7 @@
     progressEl.setAttribute('aria-valuenow', String(state.index + 1));
 
     const qcard = $('#qcard');
-    qcard.classList.remove('anim');
+    qcard.classList.remove('anim', 'is-correct', 'is-wrong');
     void qcard.offsetWidth;
     qcard.classList.add('anim');
 
@@ -640,6 +646,11 @@
     updateCounts();
     paintAnswer(q, !!answer.correct);
     setNextButton();
+    const qcard = $('#qcard');
+    if (qcard) {
+      qcard.classList.remove('is-correct', 'is-wrong');
+      qcard.classList.add(answer.correct ? 'is-correct' : 'is-wrong');
+    }
     saveSession();
     if (prefs.sound) {
       if (answer.correct) sound.correct();
@@ -1342,10 +1353,37 @@
     window.addEventListener('pagehide', saveOnUnload);
   }
 
+  /* ───────────── Живой билет на главной ───────────── */
+
+  function initBoardTilt() {
+    const wrap = $('.board-wrap');
+    const board = $('.board');
+    if (!wrap || !board || reduceMotion) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    wrap.addEventListener('pointermove', (e) => {
+      if (currentScreen() !== 'home') return;
+      const r = wrap.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      const ry = clamp(dx * 10, -7, 7);
+      const rx = clamp(-dy * 8, -6, 6);
+      board.classList.add('is-tilting');
+      board.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(-2.5deg) translateY(-3px)`;
+      board.style.setProperty('--mx', `${((dx + 0.5) * 100).toFixed(1)}%`);
+      board.style.setProperty('--my', `${((dy + 0.5) * 100).toFixed(1)}%`);
+    });
+    wrap.addEventListener('pointerleave', () => {
+      board.classList.remove('is-tilting');
+      board.style.transform = '';
+    });
+  }
+
   /* ───────────── Старт ───────────── */
 
   function init() {
     initBackground();
+    initBoardTilt();
     bindEvents();
     initPwa();
     syncPrefsUI();
